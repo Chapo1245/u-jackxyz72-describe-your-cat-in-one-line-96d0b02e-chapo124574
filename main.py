@@ -1,28 +1,24 @@
-#!/usr/bin/env python3
-"""Describe Your Cat in One Line -- round 2 entry.
+"""Describe Your Cat in One Line — make.fun entry (round 3).
 
-Writes a single line (125 characters) describing Simba to
-/output/entry.txt. Standard library only. Deterministic: the exact
-same bytes on every run, with no trailing newline.
+Writes a single line describing one cat to /output/entry.txt.
+Deterministic: the same line on every run. Standard library only.
+The line is one sentence of 143 characters, inside the kit gate of
+1 to 200 characters, with no trailing newline in the output file.
 """
 
 import os
 
 LINE = (
-    "Every Tuesday, Simba, a one-eyed tabby, steals the neighbour's "
-    "doormat and drags it home like a trophy he refuses to explain."
+    "At 5:03 each morning, Bean, a skinny black cat with a bent whisker, "
+    "yowls at the closed fridge until I open it, then walks away without eating."
 )
-
-OUTPUT_PATH = os.environ.get("MAKEFUN_OUTPUT", "/output/entry.txt")
 
 
 def main() -> None:
-    parent = os.path.dirname(OUTPUT_PATH)
-    if parent:
-        os.makedirs(parent, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as handle:
-        # No trailing newline: the gate counts characters, and the
-        # entry is exactly one line, so write the line bare.
+    output_dir = os.environ.get("MAKEFUN_OUTPUT", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    path = os.path.join(output_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="") as handle:
         handle.write(LINE)
 
 
