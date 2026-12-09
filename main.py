@@ -1,32 +1,29 @@
-"""Describe Your Cat in One Line — make.fun entry.
+#!/usr/bin/env python3
+"""Describe Your Cat in One Line -- round 2 entry.
 
-Writes one line (<=200 characters) describing a single, unmistakable cat
-to /output/entry.txt. Standard library only, fully deterministic: the same
-bytes on every run.
+Writes a single line (125 characters) describing Simba to
+/output/entry.txt. Standard library only. Deterministic: the exact
+same bytes on every run, with no trailing newline.
 """
 
 import os
 
-ENTRY = (
-    "Every morning at 4:12, Milo, a one-eyed tabby with a torn left ear, "
-    "headbutts my door until I open it, then drinks from the dripping "
-    "bathroom tap."
+LINE = (
+    "Every Tuesday, Simba, a one-eyed tabby, steals the neighbour's "
+    "doormat and drags it home like a trophy he refuses to explain."
 )
 
 OUTPUT_PATH = os.environ.get("MAKEFUN_OUTPUT", "/output/entry.txt")
-# MAKEFUN_OUTPUT exists only so the entry can be verified locally; the
-# grader runs without it, so the entry always lands at /output/entry.txt.
 
 
 def main() -> None:
-    text = ENTRY.strip()
-    assert "\n" not in text, "entry must be a single line"
-    assert 1 <= len(text) <= 200, "entry must be 1-200 characters"
-    directory = os.path.dirname(OUTPUT_PATH)
-    if directory:
-        os.makedirs(directory, exist_ok=True)
+    parent = os.path.dirname(OUTPUT_PATH)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as handle:
-        handle.write(text)
+        # No trailing newline: the gate counts characters, and the
+        # entry is exactly one line, so write the line bare.
+        handle.write(LINE)
 
 
 if __name__ == "__main__":
